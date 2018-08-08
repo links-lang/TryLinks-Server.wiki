@@ -5,7 +5,7 @@ TryLinks consists of two databases:
 
 Similarly, there are two users manipulating these databases through the software
 
-- `trylinks` having SELECT, UPDATE, DELETE privileges to all tables in `trylinks` database; connects to the DB directly from TryLinks server
+- `trylinks` having SELECT, INSERT, UPDATE, DELETE privileges to all tables in `trylinks` database; connects to the DB directly from TryLinks server
 - `links` having limited access to `links` DB; connects to DB through the links config file upon the user's code compilation in tutorials
 
 ## Setup steps
