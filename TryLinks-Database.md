@@ -41,4 +41,5 @@ Similarly, there are two users manipulating these databases through the software
 6. Grant appropriate privileges for `trylinks` user. Logged-in as a superuser in `trylinks` database (`psql -U postgres -d trylinks`), execute:
     ```postgresql
     GRANT SELECT, INSERT, DELETE, UPDATE ON "LinksUser","LinksTutorial","LinksFile" TO trylinks;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO trylinks;
     ```
