@@ -1,5 +1,3 @@
-# TryLinks Database
-
 TryLinks consists of two databases:
 
 - `trylinks` for storing data about tutorials, users and their progress
