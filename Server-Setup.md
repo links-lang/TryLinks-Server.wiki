@@ -83,7 +83,8 @@ Systemd configuration file, `trylinks-server.service`, is located in `/lib/syste
 Description=Run TryLinks node.js server 
 After=network.target 
 
-[Service] 
+[Service]
+Environment=OCAMLRUNPARAM=""
 Type=simple
 User=arek
 WorkingDirectory=/home/arek/TryLinks-Server/ 
@@ -93,6 +94,7 @@ Restart=on-failure
 [Install] 
 WantedBy=multi-user.target 
 ```
+Environment parameter removes stack traces in error messages (Links 0.7.3 prints them by default).
 
 Load the new configuration with
 ```
