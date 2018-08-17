@@ -22,6 +22,7 @@ The instructions in the Links installation doc describe how to set up a database
 Create a script in `$HOME/.opam/SWITCH_VERSION/share/links/examples/dbsetup` and run it. Assuming `postgres` is a superuser, the script looks as follow:
 ```
 #!/bin/bash
+psql -U postgres -c "CREATE USER linksexamples WITH LOGIN ENCRYPTED PASSWORD <linksexamples-password>"
 for f in `ls *.sql`; do createdb -U postgres ${f%.sql}; done
 for f in `ls *.sql`; do psql -U postgres ${f%.sql} < $f; done
 for f in `ls *.sql`; do psql -U postgres -c "GRANT ALL ON DATABASE ${f%.sql} TO linksexamples"; done
