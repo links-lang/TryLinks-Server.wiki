@@ -1,23 +1,25 @@
-The following document explains how to set up a constantly running web server with Links examples as one can run individually as explained in [links installation instructions](https://github.com/links-lang/links/blob/master/INSTALL).
+The following document explains how to set up a constantly running web server with Links examples as one can run individually as explained in [Links installation instructions](https://github.com/links-lang/links/blob/master/INSTALL).
 
-All the examples are already included in links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that director, one can run a web server with all the examples (also involving database) by executing a command:
+All the examples are already included in the Links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that director, one can run a web server with all the examples (also involving database) by executing a command:
 
 ```
 linx -m --config=/custom/config/file -path=examples:examples/games:examples/dictionary examples/webserver/examples.links
 ```
 
+## Links Configuration File
 A custom config file is required to set up the connection to the database. We create a new postgresql user `linksexamples` who will have access only to databases related to these examples (not to allow them to temper with databases used in TryLinks).
 
-A new config file looks as follow:
+A new config file, `/home/arek/links-examples/config` looks as follow:
 ```
 jsliburl=/lib/
 jslibdir=/home/arek/.opam/4.06.0/lib/links/js
 database_driver=postgresql
 database_args=localhost:5432:linksexamples:<linksexamples-password>
 ```
-where jslibdir may differ depending on where Links has been installed. This file comes from a Digital Ocean server set up initially for TryLinks.
+where `jslibdir` may differ depending on where Links has been installed. This file comes from a Digital Ocean server set up initially for TryLinks.
 
-The instructions in the Links installation doc describe how to set up a database provided they are run by user tied to the unix account. As we have a separate user for the examples, one can run a following script to create a new user and databases required for these examples, and then populate them and grant necessary privileges to `linksexamples`.
+## Database
+The instructions in the Links installation doc describe how to set up a database provided postgresql user is tied to the unix account. As we have a separate user for the examples, one can run a script described below to create a new user  `linksexamples` and databases required for these examples, and then populate them and grant necessary privileges to `linksexamples`.
 
 Create a script in `$HOME/.opam/SWITCH_VERSION/share/links/examples/dbsetup` and run it. Assuming `postgres` is a superuser, the script looks as follow:
 ```
@@ -30,3 +32,42 @@ for f in `ls *.sql`; do psql -U postgres -d ${f%.sql} -c "GRANT ALL ON ALL TABLE
 ```
 You may be asked for the password for a `postgres` user multiple times depending on the postgresql settings.
 
+## Systemd Configuration File
+To run the server continuously, [systemd](https://nodesource.com/blog/running-your-node-js-app-with-systemd-part-1/) was used. Systemd configuration file, `links-examples.service`, is located in `/lib/systemd/system` and looks as follows:
+```
+[Unit]
+Description=Web server with Links examples
+After=network.target
+
+[Service]
+Type=simple
+User=arek
+WorkingDirectory=/home/arek/.opam/4.06.0/share/links 
+ExecStart=/usr/local/bin/linx -m --config=/home/arek/links-examples/config --path=examples:examples/games:examples/dictionary examples/webserver/examples.links
+Restart=on-failure 
+
+[Install] 
+WantedBy=multi-user.target
+
+```
+
+Load the new configuration with
+```
+$ sudo systemctl daemon-reload
+```
+
+and start the service by executing
+```
+$ sudo systemctl start trylinks-server
+```
+
+To make the application start up when the server boots, run
+```
+$ sudo systemctl enable trylinks-server
+```
+
+Optionally, to see the log of the service, run
+```
+$ sudo journalctl -u trylinks-server --since "<time>"
+```
+`<time>` can be a phrase like `today` or `1 hour ago`
