@@ -67,12 +67,17 @@ The server needs to serve `index.html` file for any URL requested as routing is 
     $ systemctl restart apache2
     ```
     
-3. Build the Dart TryLinks-Client app (on a local machine)
+3. Clone the TryLinks-Client directory.
+ ```bash
+ $ git clone https://github.com/links-lang/TryLinks-Client.git
+ ```
+
+4. Build the Dart TryLinks-Client app (on a local machine)
     ```bash
-    $ pub build-DService=http://46.101.83.66
+    $ cd TryLinks-Client-v2 && npm install && ng build --prod
     ```
     
-4. Copy the content of a newly created `./build/web` directory to the website root directory on the server, `/var/www/html`. As stated before, no new virtual host was created as there are no more websites on that server, hence, the default is used.
+5. Copy the content of a newly created `./dist` directory to the website root directory on the server, `/var/www/html`. As stated before, no new virtual host was created as there are no more websites on that server, hence, the default is used.
 
 ## Server-side Code
 The server needs to be running constantly and restart itself in case it exits unexpectedly. This can be achieved with [`systemd`](https://nodesource.com/blog/running-your-node-js-app-with-systemd-part-1/)
