@@ -68,9 +68,9 @@ The server needs to serve `index.html` file for any URL requested as routing is 
     ```
     
 3. Clone the TryLinks-Client directory.
- ```bash
- $ git clone https://github.com/links-lang/TryLinks-Client.git
- ```
+    ```bash
+    $ git clone https://github.com/links-lang/TryLinks-Client.git
+    ```
 
 4. Build the Dart TryLinks-Client app (on a local machine)
     ```bash
