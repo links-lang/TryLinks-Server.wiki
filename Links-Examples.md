@@ -22,11 +22,15 @@ sudo dpkg -i bubblewrap_0.2.1-1ubuntu0.1_amd64.deb
 
 Then doing `opam init` and `opam switch install 4.06.0` and following the rest of the standard install instructions should work.
 
+## Running the examples manually
+
 All the examples are already included in the Links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that directory, one can run a web server with all the examples (also involving database) by executing a command:
 
 ```
 linx -m --config=/custom/config/file -path=examples:examples/games:examples/dictionary examples/webserver/examples.links
 ```
+
+We will later configure this to happen automatically (and restart automatically if the process fails) but testing this manually is a good way to make sure everything is working and the Links configuration setup is correct.
 
 ## Links Configuration File
 A custom config file is required to set up the connection to the database. We create a new postgresql user `linksexamples` who will have access only to databases related to these examples (not to allow them to temper with databases used in TryLinks).
