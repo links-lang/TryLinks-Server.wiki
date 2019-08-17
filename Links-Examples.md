@@ -38,11 +38,12 @@ A custom config file is required to set up the connection to the database. We cr
 A new config file, `/home/arek/links-examples/config` looks as follow:
 ```
 jsliburl=/lib/
-jslibdir=/home/arek/.opam/4.06.0/lib/links/js
+jslibdir=/home/linksexamples/.opam/4.06.0/lib/links/js
 database_driver=postgresql
-database_args=localhost:5432:linksexamples:<linksexamples-password>
+database_args=localhost:5432:linksexamples:<examplePassword>
+prelude=/home/linksexamples/.opam/4.06.0/lib/links/prelude.links
 ```
-where `jslibdir` may differ depending on where Links has been installed. This file comes from a Digital Ocean server set up initially for TryLinks.
+where `jslibdir` and `prelude` may differ depending on where Links has been installed. 
 
 ## Database
 The instructions in the Links installation doc describe how to set up a database provided postgresql user is tied to the unix account. As we have a separate user for the examples, one can run a script described below to create a new user  `linksexamples` and databases required for these examples, and then populate them and grant necessary privileges to `linksexamples`.
@@ -67,13 +68,14 @@ After=network.target
 
 [Service]
 Type=simple
-User=arek
-WorkingDirectory=/home/arek/.opam/4.06.0/share/links 
-ExecStart=/usr/local/bin/linx -m --config=/home/arek/links-examples/config --path=examples:examples/games:examples/dictionary examples/webserver/examples.links
-Restart=on-failure 
+User=linksexamples
+WorkingDirectory=/home/linksexamples/.opam/4.06.0/share/links
+ExecStart=/home/linksexamples/.opam/4.06.0/bin/linx -m --config=/home/linksexamples/links-examples/config --path=examples:examples/games:examples/dictionary examples/webserver/examples.links
+Restart=on-failure
 
-[Install] 
+[Install]
 WantedBy=multi-user.target
+
 
 ```
 
@@ -84,16 +86,16 @@ $ sudo systemctl daemon-reload
 
 and start the service by executing
 ```
-$ sudo systemctl start trylinks-server
+$ sudo systemctl start links-examples
 ```
 
 To make the application start up when the server boots, run
 ```
-$ sudo systemctl enable trylinks-server
+$ sudo systemctl enable links-examples
 ```
 
 Optionally, to see the log of the service, run
 ```
-$ sudo journalctl -u trylinks-server --since "<time>"
+$ sudo journalctl -u links-examples --since "<time>"
 ```
 `<time>` can be a phrase like `today` or `1 hour ago`
