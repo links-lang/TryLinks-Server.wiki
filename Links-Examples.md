@@ -59,6 +59,12 @@ for f in `ls *.sql`; do psql -U postgres -d ${f%.sql} -c "GRANT ALL ON ALL TABLE
 ```
 You may be asked for the password for a `postgres` user multiple times depending on the postgresql settings.
 
+Some of the database configurations have schemas only with no data.  The (large) SQL dumps are stored here:
+
+https://github.com/links-lang/links-data
+
+For the dictionary and citations examples to work, these database tables should be populated.  To do that, clone the repository above and execute all of the `*-data-only.sql` scripts which will just populate the data assuming the tables have already been created.
+
 ## Systemd Configuration File
 To run the server continuously, [systemd](https://nodesource.com/blog/running-your-node-js-app-with-systemd-part-1/) was used. Systemd configuration file, `links-examples.service`, is located in `/lib/systemd/system` and looks as follows:
 ```
