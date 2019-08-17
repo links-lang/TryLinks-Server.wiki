@@ -1,4 +1,4 @@
-The following document explains how to set up a constantly running web server with Links examples as one can run individually as explained in [Links installation instructions](https://github.com/links-lang/links/blob/master/INSTALL).
+The following document explains how to set up a constantly running web server with Links examples as one can run individually as explained in [Links installation instructions](https://github.com/links-lang/links/blob/master/INSTALL.md).
 
 All the examples are already included in the Links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that director, one can run a web server with all the examples (also involving database) by executing a command:
 
