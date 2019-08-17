@@ -1,6 +1,28 @@
 The following document explains how to set up a constantly running web server with Links examples as one can run individually as explained in [Links installation instructions](https://github.com/links-lang/links/blob/master/INSTALL.md).
 
-All the examples are already included in the Links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that director, one can run a web server with all the examples (also involving database) by executing a command:
+## Local OPAM install
+
+It is suggested to install OPAM *locally*, in the space of a dedicated unprivileged user for Links examples such as `linksexamples`, rather than run the Links example server as a privileged user using the global OPAM configuration.  As of OPAM 2.0 this works as follows:
+* download an OPAM binary, such as
+```
+wget https://github.com/ocaml/opam/releases/download/2.0.1/opam-2.0.1-x86_64-linux
+chmod +x opam-2.0.1-x86_64-linux 
+```
+* put the binary in `/home/linksexamples/bin` and modify `.bash_profile` so that PATH includes `$HOME/bin` before other paths
+```
+mkdir bin
+mv opam-2.0.1-x86_64-linux bin/opam
+echo "export PATH=$HOME/bin:$PATH" > .bash_profile
+```
+* install "bubblewrap".  This is not a standard package for Ubuntu 16 (xenial) but the existing packages for later Ubuntu versions seem to work:
+```
+wget http://security.ubuntu.com/ubuntu/pool/main/b/bubblewrap/bubblewrap_0.2.1-1ubuntu0.1_amd64.deb
+sudo dpkg -i bubblewrap_0.2.1-1ubuntu0.1_amd64.deb
+```
+
+Then doing `opam init` and `opam switch install 4.06.0` and following the rest of the standard install instructions should work.
+
+All the examples are already included in the Links package under a directory `$HOME/.opam/SWITCH_VERSION/share/links/examples`. Having moved to that directory, one can run a web server with all the examples (also involving database) by executing a command:
 
 ```
 linx -m --config=/custom/config/file -path=examples:examples/games:examples/dictionary examples/webserver/examples.links
